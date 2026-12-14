@@ -24,3 +24,9 @@ Version 0.x (2026)
    * Visualization: the :ref:`pipeline graph <VIS/PipelineGraph>` of a workflow, and the :ref:`trace of a pipeline run
      <VIS/PipelineTrace>` as OTLP/JSON and as a Gantt chart.
    * The program :ref:`pytooling-github <CLI>` reads a pipeline run into a trace, writes it, and draws it.
+
+   .. rubric:: Documentation
+
+   * The documentation is built with pyTooling.Sphinx 1.2: the dependency tables read the license overrides shared by
+     every repository (:gh:`pyTooling/PackageOverrides <pyTooling/PackageOverrides>`); they state every package
+     :file:`doc/Dependency.PackageOverrides.yaml` named, so the file is removed.
