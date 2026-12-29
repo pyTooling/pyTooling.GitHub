@@ -233,23 +233,23 @@ class PipelineHandlers(metaclass=ExtendedType, mixin=True):
 		if repository is None:
 			self.WriteError("No repository given.")
 			self.WriteErrorNote(f"Set '--github-repository=owner/name', or ${self.ENVIRONMENT_REPOSITORY}.")
-			self.Exit(2)
+			self.Exit(self.COMMAND_LINE_ERROR_EXIT_CODE)
 
 		owner, _, name = repository.partition("/")
 		if owner == "" or name == "" or "/" in name:
 			self.WriteError(f"Repository '{repository}' isn't of the form 'owner/name'.")
 			self.WriteErrorNote("E.g. '--github-repository=pyTooling/pyTooling'.")
-			self.Exit(2)
+			self.Exit(self.COMMAND_LINE_ERROR_EXIT_CODE)
 
 		runID = args.githubPipelineID if args.githubPipelineID is not None else getenv(self.ENVIRONMENT_RUN_ID)
 		if runID is None:
 			self.WriteError("No workflow run given.")
 			self.WriteErrorNote(f"Set '--github-pipeline-id=<ID>', or ${self.ENVIRONMENT_RUN_ID}.")
-			self.Exit(2)
+			self.Exit(self.COMMAND_LINE_ERROR_EXIT_CODE)
 		elif not runID.isdigit():
 			self.WriteError(f"Workflow run '{runID}' isn't a number.")
 			self.WriteErrorNote("It is the number in the run's URL: .../actions/runs/35479251694.")
-			self.Exit(2)
+			self.Exit(self.COMMAND_LINE_ERROR_EXIT_CODE)
 
 		self.WriteVerbose(f"Reading run {runID} of '{repository}' ...")
 		token = args.token if args.token is not None else getenv(self.ENVIRONMENT_TOKEN)

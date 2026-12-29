@@ -175,7 +175,7 @@ class PipelineCommand(ProgramMixin, ApplicationTestcase):
 			environment={"GITHUB_REPOSITORY": None}
 		)
 
-		self.assertExitCode(result, 2)
+		self.assertExitCode(result, TerminalApplication.COMMAND_LINE_ERROR_EXIT_CODE)
 		output = self.Output(result)
 		self.assertIn("No repository given.", output)
 		self.assertIn("$GITHUB_REPOSITORY", output)
@@ -187,7 +187,7 @@ class PipelineCommand(ProgramMixin, ApplicationTestcase):
 			environment={"GITHUB_RUN_ID": None}
 		)
 
-		self.assertExitCode(result, 2)
+		self.assertExitCode(result, TerminalApplication.COMMAND_LINE_ERROR_EXIT_CODE)
 		output = self.Output(result)
 		self.assertIn("No workflow run given.", output)
 		self.assertIn("$GITHUB_RUN_ID", output)
@@ -198,7 +198,7 @@ class PipelineCommand(ProgramMixin, ApplicationTestcase):
 			"pipeline", "--github-repository=pyTooling/pyTooling", "--github-pipeline-id=latest"
 		)
 
-		self.assertExitCode(result, 2)
+		self.assertExitCode(result, TerminalApplication.COMMAND_LINE_ERROR_EXIT_CODE)
 		self.assertIn("Workflow run 'latest' isn't a number.", self.Output(result))
 
 
