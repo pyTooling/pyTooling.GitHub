@@ -236,3 +236,124 @@ A run read from the GitHub REST API (:ref:`DATA/PipelineRun`) has no ``needs``: 
   condition may have been skipped in the run, so it isn't reported when it's missing. Every other job missing in the
   run is returned by its qualified name, as the run would name it: ``Local / Static`` for the job ``Static`` of the
   workflow the job ``Local`` calls.
+
+
+.. _DATA/Workflow/Competitors:
+
+Competing Solutions
+*******************
+
+ghanon reads a workflow file into an object model, as pyTooling.GitHub does. The other packages check a workflow file
+or an action file, or write one. None of them reads the runs of a workflow.
+
+.. _DATA/Workflow/Competitors/ghanon:
+
+ghanon
+======
+
+Source: :pypi:`ghanon`. Version 0.2.1, compared in January 2027.
+
+.. rubric:: Disadvantages
+
+* It is a linter: a workflow breaking one of its rules is returned as a list of errors, without a model. For example,
+  permissions are required, and ``secrets: inherit`` is forbidden.
+* Its model knows neither the line of an element nor its parent.
+* The names in ``needs`` aren't checked, and aren't resolved to jobs.
+* It reads neither the workflows a job calls nor action files.
+* It needs Python 3.14 or newer.
+
+.. rubric:: Standoff
+
+* It reads a workflow into objects: the inputs, outputs and secrets, the permissions, the jobs and their steps.
+* An error names the line.
+
+.. rubric:: Advantages
+
+* Its model has more keys of a workflow, e.g. ``env``, ``concurrency``, ``defaults`` and the filters of each trigger.
+  An unknown key is an error.
+* It checks more rules, e.g. that a step has either ``uses`` or ``run``, and that ``branches`` and ``branches-ignore``
+  aren't used together.
+* It's a command line program, too, so a pipeline can check its workflows.
+
+
+.. _DATA/Workflow/Competitors/JSONSchema:
+
+JSON Schema
+===========
+
+Source: the schemas of `a workflow file <https://www.schemastore.org/github-workflow.json>`__ and `an action file
+<https://www.schemastore.org/github-action.json>`__ at SchemaStore, checked by e.g. :pypi:`check-jsonschema`. Version
+0.40.0, compared in January 2027.
+
+.. rubric:: Disadvantages
+
+* A file is validated against the schema. A program reading it gets nested dictionaries and lists.
+* check-jsonschema names a wrong element by its path, e.g. ``$.jobs.build``, not by its line.
+* Classes generated from the schema - e.g. by :pypi:`datamodel-code-generator` - are typed, but know neither the line
+  of an element nor its parent, and don't check the ``needs`` of a job.
+
+.. rubric:: Standoff
+
+* A missing or unknown ``type`` of a called workflow's input is an error.
+
+.. rubric:: Advantages
+
+* The schema is used by editors too, so a file is checked the same way while it is written.
+* It describes every key of a workflow, e.g. ``concurrency``, ``env`` and the filters of a trigger. An unknown key is
+  an error.
+* It describes the inputs and outputs of an action, too.
+
+
+.. _DATA/Workflow/Competitors/Linters:
+
+Linters
+=======
+
+Source: :gh:`zizmor <zizmorcore/zizmor>`, written in Rust, on PyPI as :pypi:`zizmor`, and :gh:`actionlint
+<rhysd/actionlint>`, written in Go, on PyPI as :pypi:`actionlint-py`. Versions 1.34.0 and 1.7.12, compared in January
+2027.
+
+.. rubric:: Disadvantages
+
+* They are command line programs. So a Python program gets their findings, not a model.
+* zizmor's typed models of workflows, actions and Dependabot files are a Rust crate, `github-actions-models
+  <https://crates.io/crates/github-actions-models>`__.
+* actionlint-py is a wrapper by another author. It downloads the program from GitHub, when it is installed.
+
+.. rubric:: Standoff
+
+* A finding names the file and the line.
+* actionlint checks that a job needs only jobs of the workflow, and that the jobs don't need each other in a cycle.
+
+.. rubric:: Advantages
+
+* zizmor finds security problems, e.g. a template injection or an unpinned action, and can fix some of them.
+* actionlint checks the syntax and the types of expressions, the inputs and secrets passed to a called workflow, and
+  the scripts of steps with ShellCheck and Pyflakes.
+
+
+.. _DATA/Workflow/Competitors/Generators:
+
+Workflow Generators
+===================
+
+Source: :pypi:`github-actions-cdk`, :pypi:`pygha` and :pypi:`ghagen`. Versions 0.0.23, 0.3.1 and 0.5.0, compared in
+January 2027.
+
+.. rubric:: Disadvantages
+
+* They write a workflow file from Python code, but don't read one.
+* github-actions-cdk is a TypeScript library with Python bindings, so it needs Node.js.
+
+.. rubric:: Standoff
+
+* They have classes for a workflow, its jobs and its steps.
+* pygha reports a dependency on a missing job, and jobs depending on each other in a cycle.
+
+.. rubric:: Advantages
+
+* Jobs and steps are created by Python code, e.g. in a loop or a function, instead of being written by hand.
+* github-actions-cdk has a class with typed inputs and outputs for some actions, e.g. ``actions/checkout``.
+* pygha writes a condition from a Python expression, e.g. ``runner.os == 'Linux'``.
+* ghagen writes action files and comments, too. It replaces the version of an action by its commit, and its command
+  ``check-synced`` reports a YAML file, which differs from the Python code.

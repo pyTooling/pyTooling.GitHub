@@ -136,3 +136,66 @@ The drawing needs the extra ``diagram`` (see :ref:`DEP/diagram`). The program dr
 
    A run of pyTooling.GitHub's own pipeline
    (:gh:`run 37187783003 <pyTooling/pyTooling.GitHub/actions/runs/37187783003>`), drawn as above.
+
+
+.. _VIS/PipelineTrace/Competitors:
+
+Competing Solutions
+*******************
+
+The clients of the REST API compared at :ref:`Pipeline Run <DATA/PipelineRun/Competitors>` read a run, but convert it
+into no trace.
+
+.. _VIS/PipelineTrace/Competitors/Collector:
+
+OpenTelemetry Collector
+=======================
+
+Source: the :gh:`GitHub receiver <open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/githubreceiver>` of
+the OpenTelemetry Collector. Version 0.167.0, compared in January 2027.
+
+.. rubric:: Disadvantages
+
+* It is part of a service, which GitHub's webhooks must reach. It is written in Go, so a Python program can't use it as
+  a library.
+* It gets a job or a run, when it completes. A run completed before the service was set up has no trace.
+* The jobs are timespans directly below the run. Called workflows and matrices have no timespan.
+* It draws no chart. That is done by a trace viewer.
+
+.. rubric:: Standoff
+
+* A run, its jobs, their steps and the time a job was queued are timespans, with attributes of OpenTelemetry's semantic
+  conventions.
+
+.. rubric:: Advantages
+
+* Once set up, it traces each run without a job or a program reading it.
+* The IDs of the trace and its timespans are computed from the IDs of the run and its jobs. So a command in a step can
+  add timespans of its own to the trace.
+* It reports metrics of repositories, too, e.g. of their branches and pull-requests.
+
+
+.. _VIS/PipelineTrace/Competitors/otel-export-trace-action:
+
+otel-export-trace-action
+========================
+
+Source: the GitHub Action :gh:`otel-export-trace-action <inception-health/otel-export-trace-action>`. Version 1.8.0,
+compared in January 2027.
+
+.. rubric:: Disadvantages
+
+* It is an action written in TypeScript, so it runs in a workflow only.
+* The jobs are timespans directly below the run. Called workflows and matrices have no timespan.
+* Only the time until the first job started is a timespan, not the time each job was queued.
+* It writes no file, and draws no chart.
+
+.. rubric:: Standoff
+
+* It reads a run from the REST API: in the run's last job, or in another workflow after the run.
+
+.. rubric:: Advantages
+
+* It sends the trace to an OTLP endpoint.
+* It adds the timespans of testcases, if the run has uploaded them by a second action.
+* The run has attributes of its commit and its pull-requests, e.g. the author, the message and the branches.
