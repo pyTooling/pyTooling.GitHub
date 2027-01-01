@@ -173,3 +173,94 @@ no field saying it is a tag, so :meth:`~pyTooling.GitHub.PipelineGroup.ByGitRefe
 
    # main: 6 pipeline(s)
    # v1.6.0: 1 pipeline(s)
+
+
+.. _DATA/PipelineRun/Competitors:
+
+Competing Solutions
+*******************
+
+The packages below are clients of the GitHub REST API, including the endpoints of workflow runs and jobs. What they
+return has the shape of the REST API's payloads.
+
+.. _DATA/PipelineRun/Competitors/PyGithub:
+
+PyGithub
+========
+
+Source: :gh:`PyGithub <PyGithub/PyGithub>`, on PyPI as :pypi:`PyGithub`.
+
+.. rubric:: Disadvantages
+
+* It needs the packages ``pynacl``, ``requests``, ``pyjwt`` and ``urllib3``, and ``typing-extensions`` for a Python
+  before 3.13.
+* `WorkflowRun.jobs() <https://pygithub.readthedocs.io/en/stable/github_objects/WorkflowRun.html>`__ returns a flat
+  list of `WorkflowJob <https://pygithub.readthedocs.io/en/stable/github_objects/WorkflowJob.html>`__ objects. The
+  called workflows and matrices a job belongs to are only part of its name - ``Caller / Build (ubuntu, 3.14)``.
+* The status and the conclusion are strings.
+* A run is not converted into a :ref:`trace <VIS/PipelineTrace>`.
+
+.. rubric:: Standoff
+
+* It reads a run, its jobs and their steps, with their times as :class:`~datetime.datetime` objects.
+* A failed request is tried again.
+
+.. rubric:: Advantages
+
+* It covers many more parts of the REST API, including writes, e.g. re-running a run or its failed jobs.
+* It authenticates as a GitHub App, too.
+* ``WorkflowRun.referenced_workflows`` lists the file, the commit and the ref of each workflow the run calls.
+
+
+.. _DATA/PipelineRun/Competitors/githubkit:
+
+githubkit
+=========
+
+Source: :gh:`githubkit <yanyongyu/githubkit>`, on PyPI as :pypi:`githubkit`.
+
+.. rubric:: Disadvantages
+
+* It needs the packages ``anyio``, ``httpx``, ``hishel``, ``typing-extensions`` and ``pydantic``, and the generated
+  models in ``githubkit-schemas``.
+* Its models are generated from GitHub's description of the REST API, so they type the payloads, but form no tree. The
+  jobs of a run are a flat list.
+* A run is not converted into a :ref:`trace <VIS/PipelineTrace>`.
+
+.. rubric:: Standoff
+
+* The status and the conclusion of a job are checked against the values GitHub documents, and its times are
+  :class:`~datetime.datetime` objects.
+* A failed request is tried again.
+
+.. rubric:: Advantages
+
+* It has typed models of every payload of the REST API, also of the webhooks, and every endpoint, including writes.
+* It sends synchronous and asynchronous requests, and caches the answers.
+* It authenticates as a GitHub App, too.
+
+
+.. _DATA/PipelineRun/Competitors/ghapi:
+
+ghapi
+=====
+
+Source: :gh:`ghapi <AnswerDotAI/ghapi>`, on PyPI as :pypi:`ghapi`.
+
+.. rubric:: Disadvantages
+
+* It needs the packages ``fastcore``, ``fastspec`` and ``fasttransport``.
+* It is a thin client: an answer is the payload, as a dictionary with attribute access. So the times, the status and
+  the conclusion are strings.
+* A run is not converted into a :ref:`trace <VIS/PipelineTrace>`.
+
+.. rubric:: Standoff
+
+* It reads a run and its jobs with their steps, without a token for a public repository.
+
+.. rubric:: Advantages
+
+* It has every endpoint of the REST API, generated from its description, including writes.
+* It sends asynchronous and synchronous requests, and reads the pages of a long answer in parallel.
+* It returns the log of a job's failed steps.
+* Its program calls each endpoint from the command line.

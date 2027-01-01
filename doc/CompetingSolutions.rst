@@ -19,69 +19,6 @@ fed by GitHub's webhooks, it traces runs as they happen - or by the GitHub Actio
 endpoint.
 
 
-.. _COMPETITORS/Runs:
-
-Pipeline Runs
-*************
-
-The packages below are clients of the whole GitHub REST API, including the endpoints of workflow runs and jobs
-:ref:`DATA/PipelineRun` reads. What they return has the shape of the REST API's payloads.
-
-.. _COMPETITORS/Runs/PyGithub:
-
-PyGithub
-========
-
-Source: :gh:`PyGithub <PyGithub/PyGithub>`, on PyPI as `PyGithub <https://pypi.org/project/PyGithub/>`__, compared to
-:ref:`DATA/PipelineRun` and :ref:`VIS/PipelineTrace`.
-
-.. rubric:: Disadvantages
-
-* Five dependencies: ``pynacl``, ``requests``, ``pyjwt``, ``typing-extensions`` and ``urllib3``.
-* `WorkflowRun.jobs() <https://pygithub.readthedocs.io/en/stable/github_objects/WorkflowRun.html>`__ returns a flat
-  list of `WorkflowJob <https://pygithub.readthedocs.io/en/stable/github_objects/WorkflowJob.html>`__ objects. The
-  called workflows and matrices a job belongs to are only part of its name - ``Caller / Build (ubuntu, 3.14)`` -, and
-  a run is not converted into a trace.
-
-.. rubric:: Advantages
-
-* The whole REST API, including writes like re-running a job, and the authentication of a GitHub App.
-
-.. _COMPETITORS/Runs/githubkit:
-
-githubkit
-=========
-
-Source: :gh:`githubkit <yanyongyu/githubkit>`, on PyPI as `githubkit <https://pypi.org/project/githubkit/>`__,
-compared to :ref:`DATA/PipelineRun`.
-
-.. rubric:: Disadvantages
-
-* Five dependencies: ``anyio``, ``httpx``, ``hishel``, ``typing-extensions`` and ``pydantic``, and the generated
-  models in ``githubkit-schemas``.
-* Its models are generated from GitHub's description of the REST API, so they type the payloads, but form no tree.
-
-.. rubric:: Advantages
-
-* Synchronous and asynchronous requests, and typed models of every payload.
-
-.. _COMPETITORS/Runs/ghapi:
-
-ghapi
-=====
-
-Source: :gh:`ghapi <AnswerDotAI/ghapi>`, on PyPI as `ghapi <https://pypi.org/project/ghapi/>`__, compared to
-:ref:`DATA/PipelineRun`.
-
-.. rubric:: Disadvantages
-
-* A thin client: an answer is the payload, as a dictionary with attribute access.
-
-.. rubric:: Advantages
-
-* Every endpoint of the REST API, generated from its description.
-
-
 .. _COMPETITORS/Domain:
 
 Workflow Documentation
