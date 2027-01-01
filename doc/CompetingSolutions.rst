@@ -19,46 +19,6 @@ fed by GitHub's webhooks, it traces runs as they happen - or by the GitHub Actio
 endpoint.
 
 
-.. _COMPETITORS/Files:
-
-Workflow and Action Files
-*************************
-
-No package on PyPI reads a workflow file or an action file into a Python object model. The packages below check a
-workflow file, or write one.
-
-.. _COMPETITORS/Files/JSONSchema:
-
-JSON Schema
-===========
-
-Source: the schemas of `SchemaStore <https://www.schemastore.org/github-workflow.json>`__, checked by
-`check-jsonschema <https://pypi.org/project/check-jsonschema/>`__, compared to :ref:`DATA/Workflow`.
-
-.. rubric:: Disadvantages
-
-* A file is validated against the schema. A program reading it gets nested dictionaries and lists.
-* Classes generated from the schema - e.g. by
-  `datamodel-code-generator <https://pypi.org/project/datamodel-code-generator/>`__ - are typed, but know neither the
-  line of an element nor its parent, and don't check the ``needs`` of a job.
-
-.. rubric:: Advantages
-
-* The schema is used by editors too, so a file is checked the same way while it is written.
-
-.. _COMPETITORS/Files/Generators:
-
-Workflow Generators
-===================
-
-Source: `github-actions-cdk <https://pypi.org/project/github-actions-cdk/>`__,
-`pygha <https://pypi.org/project/pygha/>`__, compared to :ref:`DATA/Workflow`.
-
-.. rubric:: Disadvantages
-
-* They write a workflow file from Python code, but don't read one.
-
-
 .. _COMPETITORS/Runs:
 
 Pipeline Runs

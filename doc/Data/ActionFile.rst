@@ -74,3 +74,12 @@ Actions a Step Runs
 
 The ``ghactions`` domain's :ref:`GHA/Dependencies` lists a composite action with the actions its steps run, and a Docker
 action with its image, as read this way.
+
+
+.. _DATA/Action/Competitors:
+
+Competing Solutions
+*******************
+
+The packages checking an action file check a workflow file, too. They are compared at :ref:`Workflow File
+<DATA/Workflow/Competitors>`.
