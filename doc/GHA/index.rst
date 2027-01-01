@@ -144,7 +144,8 @@ Competing Solutions
 sphinx-gha
 ==========
 
-Source: `sphinx-gha <https://sphinx-gha.readthedocs.io/>`__, on PyPI as :pypi:`sphinx-gha`.
+Source: `sphinx-gha <https://sphinx-gha.readthedocs.io/>`__, on PyPI as :pypi:`sphinx-gha`. Version 1.0.1, compared in
+January 2027.
 
 .. rubric:: Disadvantages
 
@@ -172,7 +173,8 @@ Source: `sphinx-gha <https://sphinx-gha.readthedocs.io/>`__, on PyPI as :pypi:`s
 github-actions-docs
 ===================
 
-Source: :gh:`github-actions-docs <rzjfr/github-actions-docs>`, on PyPI as :pypi:`github-actions-docs`.
+Source: :gh:`github-actions-docs <rzjfr/github-actions-docs>`, on PyPI as :pypi:`github-actions-docs`. Version 0.2.4,
+compared in January 2027.
 
 .. rubric:: Disadvantages
 

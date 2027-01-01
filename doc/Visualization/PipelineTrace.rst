@@ -152,7 +152,7 @@ OpenTelemetry Collector
 =======================
 
 Source: the :gh:`GitHub receiver <open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/githubreceiver>` of
-the OpenTelemetry Collector.
+the OpenTelemetry Collector. Version 0.167.0, compared in January 2027.
 
 .. rubric:: Disadvantages
 
@@ -180,7 +180,8 @@ the OpenTelemetry Collector.
 otel-export-trace-action
 ========================
 
-Source: the GitHub Action :gh:`otel-export-trace-action <inception-health/otel-export-trace-action>`.
+Source: the GitHub Action :gh:`otel-export-trace-action <inception-health/otel-export-trace-action>`. Version 1.8.0,
+compared in January 2027.
 
 .. rubric:: Disadvantages
 

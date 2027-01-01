@@ -188,7 +188,7 @@ return has the shape of the REST API's payloads.
 PyGithub
 ========
 
-Source: :gh:`PyGithub <PyGithub/PyGithub>`, on PyPI as :pypi:`PyGithub`.
+Source: :gh:`PyGithub <PyGithub/PyGithub>`, on PyPI as :pypi:`PyGithub`. Version 2.11.0, compared in January 2027.
 
 .. rubric:: Disadvantages
 
@@ -217,7 +217,7 @@ Source: :gh:`PyGithub <PyGithub/PyGithub>`, on PyPI as :pypi:`PyGithub`.
 githubkit
 =========
 
-Source: :gh:`githubkit <yanyongyu/githubkit>`, on PyPI as :pypi:`githubkit`.
+Source: :gh:`githubkit <yanyongyu/githubkit>`, on PyPI as :pypi:`githubkit`. Version 0.18.2, compared in January 2027.
 
 .. rubric:: Disadvantages
 
@@ -245,7 +245,7 @@ Source: :gh:`githubkit <yanyongyu/githubkit>`, on PyPI as :pypi:`githubkit`.
 ghapi
 =====
 
-Source: :gh:`ghapi <AnswerDotAI/ghapi>`, on PyPI as :pypi:`ghapi`.
+Source: :gh:`ghapi <AnswerDotAI/ghapi>`, on PyPI as :pypi:`ghapi`. Version 2.1.18, compared in January 2027.
 
 .. rubric:: Disadvantages
 

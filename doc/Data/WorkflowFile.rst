@@ -252,7 +252,8 @@ JSON Schema
 ===========
 
 Source: the schemas of `a workflow file <https://www.schemastore.org/github-workflow.json>`__ and `an action file
-<https://www.schemastore.org/github-action.json>`__ at SchemaStore, checked by e.g. :pypi:`check-jsonschema`.
+<https://www.schemastore.org/github-action.json>`__ at SchemaStore, checked by e.g. :pypi:`check-jsonschema`. Version
+0.40.0, compared in January 2027.
 
 .. rubric:: Disadvantages
 
@@ -279,7 +280,8 @@ Linters
 =======
 
 Source: :gh:`zizmor <zizmorcore/zizmor>`, written in Rust, on PyPI as :pypi:`zizmor`, and :gh:`actionlint
-<rhysd/actionlint>`, written in Go, on PyPI as :pypi:`actionlint-py`.
+<rhysd/actionlint>`, written in Go, on PyPI as :pypi:`actionlint-py`. Versions 1.34.0 and 1.7.12, compared in January
+2027.
 
 .. rubric:: Disadvantages
 
@@ -305,7 +307,7 @@ Source: :gh:`zizmor <zizmorcore/zizmor>`, written in Rust, on PyPI as :pypi:`ziz
 Workflow Generators
 ===================
 
-Source: :pypi:`github-actions-cdk` and :pypi:`pygha`.
+Source: :pypi:`github-actions-cdk` and :pypi:`pygha`. Versions 0.0.23 and 0.3.1, compared in January 2027.
 
 .. rubric:: Disadvantages
 
