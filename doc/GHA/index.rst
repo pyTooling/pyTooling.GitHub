@@ -132,3 +132,64 @@ A directive of another module reaches the domain with ``self.env.get_domain("gha
 
 A directive is added to the domain with
 :meth:`Sphinx.add_directive_to_domain <sphinx.application.Sphinx.add_directive_to_domain>`.
+
+
+.. _GHA/Competitors:
+
+Competing Solutions
+*******************
+
+.. _GHA/Competitors/sphinx-gha:
+
+sphinx-gha
+==========
+
+Source: `sphinx-gha <https://sphinx-gha.readthedocs.io/>`__, on PyPI as :pypi:`sphinx-gha`.
+
+.. rubric:: Disadvantages
+
+* The directive of a single input, output or secret doesn't read the file. So an entry written by hand repeats the type
+  and the default, and isn't compared with the file.
+* The values of its usage example are written into the YAML file, as keys prefixed with ``x-``.
+* It has no table of the parameters, no graph of the jobs, and no summary of a workflow's permissions or dependencies.
+
+.. rubric:: Standoff
+
+* It reads the inputs, outputs and secrets of a workflow, with their types and defaults, from the file.
+* Workflows and their parameters are referred to by roles.
+
+.. rubric:: Advantages
+
+* It documents actions too - the inputs, outputs and environment variables of an :file:`action.yml` -, and marks a
+  deprecated input.
+* It writes a usage example, with the tag, the branch or the commit of the repository as ref.
+* A description in the file can be Markdown.
+* It runs on Python 3.10 and Sphinx 7.4 or newer.
+
+
+.. _GHA/Competitors/github-actions-docs:
+
+github-actions-docs
+===================
+
+Source: :gh:`github-actions-docs <rzjfr/github-actions-docs>`, on PyPI as :pypi:`github-actions-docs`.
+
+.. rubric:: Disadvantages
+
+* It is a command line program writing Markdown - a :file:`README.md` next to an action, and for the reusable workflows
+  below :file:`.github/workflows` -, not a part of a Sphinx build.
+* An input without the key ``required`` is listed as required, while it's optional for GitHub.
+* It requires ``ruamel.yaml <= 0.18.0``, while this package requires ``ruamel.yaml ~= 0.19.1``. So both can't be
+  installed in the same environment.
+
+.. rubric:: Standoff
+
+* It reads the inputs, outputs and secrets of a reusable workflow from the file, and writes them as tables.
+* Text written by hand is kept beside the generated one.
+
+.. rubric:: Advantages
+
+* The :file:`README.md` is rendered by GitHub itself, next to the action.
+* It documents actions, too.
+* It writes a usage example.
+* It runs as a pre-commit hook, which fails if the documentation is outdated.
