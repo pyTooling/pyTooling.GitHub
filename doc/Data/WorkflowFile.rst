@@ -243,8 +243,38 @@ A run read from the GitHub REST API (:ref:`DATA/PipelineRun`) has no ``needs``: 
 Competing Solutions
 *******************
 
-The packages below check a workflow file or an action file, or write a workflow file. None of them reads the runs of a
-workflow.
+ghanon reads a workflow file into an object model, as pyTooling.GitHub does. The other packages check a workflow file
+or an action file, or write one. None of them reads the runs of a workflow.
+
+.. _DATA/Workflow/Competitors/ghanon:
+
+ghanon
+======
+
+Source: :pypi:`ghanon`. Version 0.2.1, compared in January 2027.
+
+.. rubric:: Disadvantages
+
+* It is a linter: a workflow breaking one of its rules is returned as a list of errors, without a model. For example,
+  permissions are required, and ``secrets: inherit`` is forbidden.
+* Its model knows neither the line of an element nor its parent.
+* The names in ``needs`` aren't checked, and aren't resolved to jobs.
+* It reads neither the workflows a job calls nor action files.
+* It needs Python 3.14 or newer.
+
+.. rubric:: Standoff
+
+* It reads a workflow into objects: the inputs, outputs and secrets, the permissions, the jobs and their steps.
+* An error names the line.
+
+.. rubric:: Advantages
+
+* Its model has more keys of a workflow, e.g. ``env``, ``concurrency``, ``defaults`` and the filters of each trigger.
+  An unknown key is an error.
+* It checks more rules, e.g. that a step has either ``uses`` or ``run``, and that ``branches`` and ``branches-ignore``
+  aren't used together.
+* It's a command line program, too, so a pipeline can check its workflows.
+
 
 .. _DATA/Workflow/Competitors/JSONSchema:
 
@@ -307,7 +337,8 @@ Source: :gh:`zizmor <zizmorcore/zizmor>`, written in Rust, on PyPI as :pypi:`ziz
 Workflow Generators
 ===================
 
-Source: :pypi:`github-actions-cdk` and :pypi:`pygha`. Versions 0.0.23 and 0.3.1, compared in January 2027.
+Source: :pypi:`github-actions-cdk`, :pypi:`pygha` and :pypi:`ghagen`. Versions 0.0.23, 0.3.1 and 0.5.0, compared in
+January 2027.
 
 .. rubric:: Disadvantages
 
@@ -324,3 +355,5 @@ Source: :pypi:`github-actions-cdk` and :pypi:`pygha`. Versions 0.0.23 and 0.3.1,
 * Jobs and steps are created by Python code, e.g. in a loop or a function, instead of being written by hand.
 * github-actions-cdk has a class with typed inputs and outputs for some actions, e.g. ``actions/checkout``.
 * pygha writes a condition from a Python expression, e.g. ``runner.os == 'Linux'``.
+* ghagen writes action files and comments, too. It replaces the version of an action by its commit, and its command
+  ``check-synced`` reports a YAML file, which differs from the Python code.
